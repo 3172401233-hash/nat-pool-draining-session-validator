@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nat-pool-draining-session-validator"
+version = "1.0.0"
+description = "Deterministic validator for NAT gateway rolling upgrade, pool shrinking, HA migration and unique endpoint binding safety."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nat-pool-validator = "nat_pool_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["nat_pool_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
